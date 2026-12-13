@@ -1,0 +1,30 @@
+# OnlyStar Pro · Mercado (etapa 1)
+# Worker aparte que solo atiende /mercado en el dominio de OnlyStar Pro.
+# No reemplaza ni modifica el Worker actual del sitio.
+name               = "onlystarpro-mercado"
+main               = "src/worker.js"
+compatibility_date = "2026-01-01"
+
+# Misma base D1 que el sitio. Las tablas del mercado empiezan con mk_
+# para no chocar con ninguna tabla existente.
+[[d1_databases]]
+binding       = "DB"
+database_name = "onlystarpro"
+database_id   = "REEMPLAZA_CON_TU_D1_ID"
+
+[vars]
+SITE_URL      = "https://onlystarpro.com"
+MARKET_FEE_PCT = "10"   # comisión al vendedor (%)
+BUYER_FEE_PCT  = "5"    # cargo al comprador (%)
+
+# Secretos (se cargan con `npx wrangler secret put NOMBRE`, nunca en este archivo):
+#   NOWPAYMENTS_API_KEY     -> la misma API key de NOWPayments que ya usa el sitio
+#   NOWPAYMENTS_IPN_SECRET  -> el IPN secret de esa misma cuenta
+#   ADMIN_TOKEN             -> el mismo token de admin del sitio
+# Sin NOWPAYMENTS_API_KEY el pedido se guarda igual y queda "pendiente de pago".
+
+# Para publicarlo SOLO en /mercado (cuando lo decidas, no antes):
+# routes = [
+#   { pattern = "onlystarpro.com/mercado*",     zone_name = "onlystarpro.com" },
+#   { pattern = "www.onlystarpro.com/mercado*", zone_name = "onlystarpro.com" },
+# ]
